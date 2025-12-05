@@ -1,0 +1,36 @@
+{% extends 'user/base_user.html.twig' %}
+
+{% block body %}
+
+	<div class="d-flex justify-content-between align-items-center mb-4">
+		<h1 class="page-title">Tableau de bord</h1>
+
+	</div>
+
+	<!-- Cartes de statistiques -->
+	<div class="row g-4 mb-5">
+		<div class="col-md-4">
+			<div class="card border-0 shadow-sm text-center p-4">
+				<i class="bi bi-bookshelf text-primary fs-1 mb-3"></i>
+				<h5>Total des livres</h5>
+				<h3 class="text-primary fw-bold">{{ counts.livres_total }}</h3>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="card border-0 shadow-sm text-center p-4">
+				<i class="bi bi-book-half text-warning fs-1 mb-3"></i>
+				<h5>Livres empruntés</h5>
+				<h3 class="text-warning fw-bold">{{ counts.livres_empruntes }}</h3>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="card border-0 shadow-sm text-center p-4">
+				<i class="bi bi-receipt text-success fs-1 mb-3"></i>
+				<h5>Mes commandes</h5>
+				<h3 class="text-success fw-bold">{{ counts.commandes }}</h3>
+			</div>
+		</div>
+	</div>
+
+
+{% endblock %}

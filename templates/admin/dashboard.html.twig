@@ -1,0 +1,217 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}
+	<i class="fa fa-dashboard me-2"></i>Tableau de bord
+{% endblock %}
+
+{% block main %}
+	<div
+		class="container-fluid">
+
+		<!-- Cartes de statistiques principales -->
+		<div
+			class="row g-4 mb-4">
+			<!-- Total Livres -->
+			<div class="col-xl-3 col-md-6">
+				<div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+					<div class="card-body text-white">
+						<div class="d-flex justify-content-between align-items-center">
+							<div>
+								<h6 class="text-white-50 mb-2">Total Livres</h6>
+								<h2 class="fw-bold mb-0">{{ stats.totalLivres }}</h2>
+								<small class="text-white-50">
+									<i class="fa fa-check-circle me-1"></i>
+									{{ stats.livresDisponibles }}
+									disponibles
+								</small>
+							</div>
+							<div class="fs-1 opacity-50">
+								<i class="fa fa-book"></i>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Total Utilisateurs -->
+			<div class="col-xl-3 col-md-6">
+				<div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+					<div class="card-body text-white">
+						<div class="d-flex justify-content-between align-items-center">
+							<div>
+								<h6 class="text-white-50 mb-2">Utilisateurs</h6>
+								<h2 class="fw-bold mb-0">{{ stats.totalUsers }}</h2>
+								<small class="text-white-50">
+									<i class="fa fa-user-plus me-1"></i>+{{ stats.nouveauxUsers }}
+									ce mois
+								</small>
+							</div>
+							<div class="fs-1 opacity-50">
+								<i class="fa fa-users"></i>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Total Commandes -->
+			<div class="col-xl-3 col-md-6">
+				<div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+					<div class="card-body text-white">
+						<div class="d-flex justify-content-between align-items-center">
+							<div>
+								<h6 class="text-white-50 mb-2">Commandes</h6>
+								<h2 class="fw-bold mb-0">{{ stats.totalCommandes }}</h2>
+								<small class="text-white-50">
+									<i class="fa fa-calendar me-1"></i>
+									{{ stats.commandesMoisActuel }}
+									ce mois
+								</small>
+							</div>
+							<div class="fs-1 opacity-50">
+								<i class="fa fa-shopping-cart"></i>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+		</div>
+
+		<!-- Graphiques et tableaux -->
+		<div
+			class="row g-4">
+
+			<!-- Top 5 Livres les plus vendus -->
+			<div class="col-lg-6">
+				<div class="card border-0 shadow-sm">
+					<div class="card-header bg-white border-bottom">
+						<h5 class="mb-0">
+							<i class="fa fa-trophy text-warning me-2"></i>Top 5 Livres les plus vendus
+						</h5>
+					</div>
+					<div class="card-body">
+						{% if stats.topLivres is empty %}
+							<p class="text-muted text-center py-4">Aucune donnée disponible</p>
+						{% else %}
+							<div class="table-responsive">
+								<table class="table table-hover">
+									<thead>
+										<tr>
+											<th>Livre</th>
+											<th class="text-end">Prix</th>
+											<th class="text-end">Ventes</th>
+										</tr>
+									</thead>
+									<tbody>
+										{% for livre in stats.topLivres %}
+											<tr>
+												<td>
+													<div class="fw-bold">{{ livre.titre|slice(0, 40) }}{{ livre.titre|length > 40 ? '...' : '' }}</div>
+												</td>
+												<td class="text-end">{{ livre.pu }}
+													€</td>
+												<td class="text-end">
+													<span class="badge bg-success">{{ livre.total_commandes }}</span>
+												</td>
+											</tr>
+										{% endfor %}
+									</tbody>
+								</table>
+							</div>
+						{% endif %}
+					</div>
+				</div>
+			</div>
+
+			<!-- Catégories populaires -->
+			<div class="col-lg-6">
+				<div class="card border-0 shadow-sm">
+					<div class="card-header bg-white border-bottom">
+						<h5 class="mb-0">
+							<i class="fa fa-tags text-primary me-2"></i>Catégories les plus populaires
+						</h5>
+					</div>
+					<div class="card-body">
+						{% if stats.categoriesPopulaires is empty %}
+							<p class="text-muted text-center py-4">Aucune donnée disponible</p>
+						{% else %}
+							{% for categorie in stats.categoriesPopulaires %}
+								<div class="mb-3">
+									<div class="d-flex justify-content-between mb-1">
+										<span class="fw-bold">{{ categorie.designation }}</span>
+										<span class="text-muted">{{ categorie.total }}
+											ventes</span>
+									</div>
+									<div class="progress" style="height: 8px;">
+										{% set maxVentes = stats.categoriesPopulaires|first.total %}
+										{% set percentage = (categorie.total / maxVentes * 100)|round %}
+										<div class="progress-bar bg-primary" role="progressbar" style="width: {{ percentage }}%"></div>
+									</div>
+								</div>
+							{% endfor %}
+						{% endif %}
+					</div>
+				</div>
+			</div>
+
+			<!-- Dernières commandes -->
+			<div class="col-12">
+				<div class="card border-0 shadow-sm">
+					<div class="card-header bg-white border-bottom">
+						<h5 class="mb-0">
+							<i class="fa fa-clock text-info me-2"></i>Dernières commandes
+						</h5>
+					</div>
+					<div class="card-body">
+						{% if stats.dernieresCommandes is empty %}
+							<p class="text-muted text-center py-4">Aucune commande récente</p>
+						{% else %}
+							<div class="table-responsive">
+								<table class="table table-hover">
+									<thead>
+										<tr>
+											<th>#</th>
+											<th>Client</th>
+											<th>Date</th>
+											<th class="text-end">Montant</th>
+											<th>Statut</th>
+										</tr>
+									</thead>
+									<tbody>
+										{% for commande in stats.dernieresCommandes %}
+											<tr>
+												<td class="fw-bold">#{{ commande.id }}</td>
+												<td>{{ commande.user.email }}
+												</td>
+												<td>{{ commande.date|date('d/m/Y H:i') }}</td>
+												<td class="text-end fw-bold">{{ commande.total|number_format(2, ',', ' ') }}
+													€</td>
+												<td>
+													{% if commande.etat == 'en cours' %}
+														<span class="badge bg-warning">En cours</span>
+													{% elseif commande.etat == 'validee' or commande.etat == 'validée' %}
+														<span class="badge bg-success">Validée</span>
+													{% elseif commande.etat == 'livrée' or commande.etat == 'livree' %}
+														<span class="badge bg-info">Livrée</span>
+													{% elseif commande.etat == 'annulee' or commande.etat == 'annulée' %}
+														<span class="badge bg-danger">Annulée</span>
+													{% else %}
+														<span class="badge bg-secondary">{{ commande.etat }}</span>
+													{% endif %}
+												</td>
+											</tr>
+										{% endfor %}
+									</tbody>
+								</table>
+							</div>
+						{% endif %}
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+	</div>
+{% endblock %}

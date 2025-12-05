@@ -1,0 +1,72 @@
+{% extends 'user/base_user.html.twig' %}
+
+{% block title %}Créer un compte - MaBiblio
+{% endblock %}
+
+{% block body %}
+
+	<div class="d-flex align-items-center justify-content-center min-vh-100 px-3">
+		<div
+			class="text-center" style="max-width: 420px; width: 100%;">
+
+			<!-- Carte du formulaire -->
+			<div class="bg-white rounded-4 shadow-sm p-5" style="border: 1px solid #e2e8f0;">
+
+				<h1 class="h2 fw-bold mb-5">Créer un compte</h1>
+
+				{% for flash_error in app.flashes('verify_email_error') %}
+					<div class="alert alert-danger rounded-3 small mb-4">
+						{{ flash_error }}
+					</div>
+				{% endfor %}
+
+				{{ form_start(registrationForm) }}
+
+				<div class="mb-4">
+					{{ form_widget(registrationForm.email, {
+                    attr: {
+                        class: 'form-control form-control-lg rounded-pill text-center',
+                        placeholder: 'Email',
+                        style: 'height: 56px; border: 2px solid #dbeafe; background:#f8faff;'
+                    }
+                }) }}
+				</div>
+
+				<div class="mb-4">
+					{{ form_widget(registrationForm.plainPassword, {
+                    attr: {
+                        class: 'form-control form-control-lg rounded-pill text-center',
+                        placeholder: 'Mot de passe',
+                        style: 'height: 56px; border: 2px solid #e0e7ff; background:#f9faff;'
+                    }
+                }) }}
+				</div>
+
+				<div class="form-check mb-4 text-start">
+					{{ form_widget(registrationForm.agreeTerms, { attr: { class: 'form-check-input' } }) }}
+					<label class="form-check-label small ms-1">
+						J'accepte les conditions d'utilisation
+					</label>
+				</div>
+
+				<button type="submit" class="btn btn-primary btn-lg rounded-pill w-100 fw-medium shadow-sm" style="height: 56px; background: #3b82f6; border: none;">
+					S'inscrire
+				</button>
+
+				<div class="mt-4">
+					<small class="text-muted">
+						Vous avez déjà un compte ?
+						<a href="{{ path('app_login') }}" class="text-primary fw-medium text-decoration-none">
+							Se connecter
+						</a>
+					</small>
+				</div>
+
+				{{ form_end(registrationForm) }}
+
+			</div>
+
+		</div>
+	</div>
+
+{% endblock %}

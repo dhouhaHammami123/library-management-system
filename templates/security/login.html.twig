@@ -1,0 +1,52 @@
+{% extends 'user/base_user.html.twig' %}
+
+{% block title %}Connexion - MaBiblio
+{% endblock %}
+
+{% block body %}
+	<div class="d-flex align-items-center justify-content-center min-vh-100 px-3">
+		<div
+			class="text-center" style="max-width: 420px; width: 100%;">
+
+			<!-- Carte très douce comme sur ta capture -->
+			<div class="bg-white rounded-4 shadow-sm p-5" style="border: 1px solid #e2e8f0;">
+
+				<h1 class="h2 fw-bold mb-5">Bienvenue</h1>
+
+				{% if error %}
+					<div class="alert alert-danger rounded-3 mb-4 small">
+						{{ error.messageKey|trans(error.messageData, 'security') }}
+					</div>
+				{% endif %}
+
+				<form method="post">
+
+					<div class="mb-4">
+						<input type="email" name="email" value="{{ last_username }}" class="form-control form-control-lg rounded-pill text-center" placeholder="Email" style="height: 56px; border: 2px solid #dbeafe; background: #f8faff;" required autofocus>
+					</div>
+
+					<div class="mb-5">
+						<input type="password" name="password" class="form-control form-control-lg rounded-pill text-center" placeholder="Mot de passe" style="height: 56px; border: 2px solid #e0e7ff; background: #f9faff;" required>
+					</div>
+
+					<input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+					<button type="submit" class="btn btn-primary btn-lg rounded-pill w-100 fw-medium shadow-sm" style="height: 56px; background: #3b82f6; border: none;">
+						Se connecter
+					</button>
+
+					<div class="mt-4">
+						<small class="text-muted">
+							Pas de compte ?
+							<a href="{{ path('app_register') }}" class="text-primary fw-medium text-decoration-none">
+								S'inscrire
+							</a>
+						</small>
+					</div>
+
+				</form>
+			</div>
+
+		</div>
+	</div>
+{% endblock %}

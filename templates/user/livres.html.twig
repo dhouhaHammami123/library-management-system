@@ -1,0 +1,285 @@
+{% extends 'user/base_user.html.twig' %}
+
+{% block title %}Catalogue des livres
+{% endblock %}
+
+{% block body %}
+
+	<div class="d-flex justify-content-between align-items-center mb-4">
+		<div>
+			<h1 class="page-title mb-1">Catalogue des livres</h1>
+			<p class="text-muted">
+				{{ livres|length }}
+				livre{{ livres|length > 1 ? 's' : '' }}
+				{% if hasSearch %}
+					<span class="badge bg-primary ms-2">Recherche active</span>
+				{% endif %}
+			</p>
+		</div>
+
+		<!-- Bouton pour afficher/masquer la recherche avancée -->
+		<button class="btn btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#rechercheAvancee">
+			<i class="bi bi-funnel me-2"></i>Recherche avancée
+		</button>
+	</div>
+
+	<!-- Formulaire de recherche avancée (masqué par défaut, visible si recherche active) -->
+	<div class="collapse {{ hasSearch ? 'show' : '' }}" id="rechercheAvancee">
+		<div class="card border-0 shadow-sm mb-4" style="border-radius: 16px;">
+			<div class="card-body p-4">
+				<form method="get" action="{{ path('user_livres') }}" id="searchForm">
+
+					<div
+						class="row g-3">
+
+						<!-- Titre -->
+						<div class="col-md-6">
+							<label class="form-label fw-bold">
+								<i class="bi bi-book me-1"></i>Titre
+							</label>
+							<input type="text" name="titre" class="form-control" placeholder="Rechercher par titre" value="{{ criteria.titre }}">
+						</div>
+
+						<!-- Auteur -->
+						<div class="col-md-6">
+							<label class="form-label fw-bold">
+								<i class="bi bi-person me-1"></i>Auteur
+							</label>
+							<input type="text" name="auteur" class="form-control" placeholder="Nom ou prénom de l'auteur" value="{{ criteria.auteur }}">
+						</div>
+
+						<!-- Catégorie -->
+						<div class="col-md-4">
+							<label class="form-label fw-bold">
+								<i class="bi bi-tag me-1"></i>Catégorie
+							</label>
+							<select name="categorie" class="form-select">
+								<option value="">Toutes les catégories</option>
+								{% for categorie in categories %}
+									<option value="{{ categorie.id }}" {{ criteria.categorie == categorie.id ? 'selected' : '' }}>
+										{{ categorie.designation }}
+									</option>
+								{% endfor %}
+							</select>
+						</div>
+
+						<!-- Éditeur -->
+						<div class="col-md-4">
+							<label class="form-label fw-bold">
+								<i class="bi bi-building me-1"></i>Éditeur
+							</label>
+							<select name="editeur" class="form-select">
+								<option value="">Tous les éditeurs</option>
+								{% for editeur in editeurs %}
+									<option value="{{ editeur.id }}" {{ criteria.editeur == editeur.id ? 'selected' : '' }}>
+										{{ editeur.nom }}
+									</option>
+								{% endfor %}
+							</select>
+						</div>
+
+						<!-- ISBN -->
+						<div class="col-md-4">
+							<label class="form-label fw-bold">
+								<i class="bi bi-upc me-1"></i>ISBN
+							</label>
+							<input type="text" name="isbn" class="form-control" placeholder="ISBN" value="{{ criteria.isbn }}">
+						</div>
+
+						<!-- Prix Min -->
+						<div class="col-md-3">
+							<label class="form-label fw-bold">
+								<i class="bi bi-currency-euro me-1"></i>Prix min (€)
+							</label>
+							<input type="number" step="0.01" name="prix_min" class="form-control" placeholder="0.00" value="{{ criteria.prix_min }}">
+						</div>
+
+						<!-- Prix Max -->
+						<div class="col-md-3">
+							<label class="form-label fw-bold">Prix max (€)</label>
+							<input type="number" step="0.01" name="prix_max" class="form-control" placeholder="100.00" value="{{ criteria.prix_max }}">
+						</div>
+
+						<!-- Année Min -->
+						<div class="col-md-3">
+							<label class="form-label fw-bold">
+								<i class="bi bi-calendar me-1"></i>Année min
+							</label>
+							<input type="number" name="annee_min" class="form-control" placeholder="2000" value="{{ criteria.annee_min }}">
+						</div>
+
+						<!-- Année Max -->
+						<div class="col-md-3">
+							<label class="form-label fw-bold">Année max</label>
+							<input type="number" name="annee_max" class="form-control" placeholder="2025" value="{{ criteria.annee_max }}">
+						</div>
+
+						<!-- Disponibilité -->
+						<div class="col-md-12">
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox" name="disponible" value="1" id="disponible" {{ criteria.disponible ? 'checked' : '' }}>
+								<label class="form-check-label fw-bold" for="disponible">
+									<i class="bi bi-check-circle me-1"></i>Uniquement les livres disponibles
+								</label>
+							</div>
+						</div>
+
+						<!-- Tri -->
+						<div class="col-md-6">
+							<label class="form-label fw-bold">
+								<i class="bi bi-sort-down me-1"></i>Trier par
+							</label>
+							<select name="sort" class="form-select">
+								<option value="titre" {{ criteria.sort == 'titre' ? 'selected' : '' }}>Titre</option>
+								<option value="prix" {{ criteria.sort == 'prix' ? 'selected' : '' }}>Prix</option>
+								<option value="date" {{ criteria.sort == 'date' ? 'selected' : '' }}>Date de publication</option>
+								<option value="nouveaute" {{ criteria.sort == 'nouveaute' ? 'selected' : '' }}>Nouveautés</option>
+							</select>
+						</div>
+
+						<!-- Ordre -->
+						<div class="col-md-6">
+							<label class="form-label fw-bold">Ordre</label>
+							<select name="order" class="form-select">
+								<option value="ASC" {{ criteria.order == 'ASC' ? 'selected' : '' }}>Croissant</option>
+								<option value="DESC" {{ criteria.order == 'DESC' ? 'selected' : '' }}>Décroissant</option>
+							</select>
+						</div>
+
+					</div>
+
+					<!-- Boutons d'action -->
+					<div class="d-flex gap-2 mt-4">
+						<button type="submit" class="btn btn-primary">
+							<i class="bi bi-search me-2"></i>Rechercher
+						</button>
+						<a href="{{ path('user_livres') }}" class="btn btn-outline-secondary">
+							<i class="bi bi-x-circle me-2"></i>Réinitialiser
+						</a>
+					</div>
+
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<!-- Liste des livres -->
+	{% if livres is empty %}
+		<div class="text-center py-5">
+			<i class="bi bi-book fs-1 text-muted mb-4"></i>
+			<h4 class="text-muted">Aucun livre trouvé</h4>
+			{% if hasSearch %}
+				<p class="text-muted">Essayez de modifier vos critères de recherche</p>
+				<a href="{{ path('user_livres') }}" class="btn btn-outline-primary mt-3">
+					<i class="bi bi-arrow-left me-2"></i>Voir tous les livres
+				</a>
+			{% endif %}
+		</div>
+	{% else %}
+		<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-4">
+			{% for livre in livres %}
+				<div class="col">
+					<div
+						class="card h-100 border-0 shadow-sm overflow-hidden" style="border-radius:16px;">
+
+						<!-- Badge Nouveau -->
+						{% if livre.createdAt > date('-30 days') %}
+							<span class="position-absolute top-0 end-0 mt-2 me-2 badge bg-danger rounded-pill small" style="z-index: 10;">Nouveau</span>
+						{% endif %}
+
+						<!-- Gradient + initiales -->
+						{% set gradients = ['#667eea','#f093fb','#4facfe','#43e97b','#fa709a','#ff9a9e','#a8edea','#89f7fe'] %}
+						<div class="d-flex align-items-center justify-content-center text-white fw-bold fs-1" style="height:160px; background:{{ gradients[loop.index0 % 8] }};">
+							{% set m = livre.titre|split(' ') %}
+							{{ m|length >= 2 ? m[0]|first|upper ~ m[1]|first|upper : livre.titre|slice(0,2)|upper }}
+						</div>
+
+						<div
+							class="card-body d-flex flex-column p-3">
+
+							<!-- Titre et catégorie -->
+							<h6 class="fw-bold mb-1" style="min-height: 2.5rem; line-height: 1.3;">{{ livre.titre }}</h6>
+							<p class="text-muted small mb-3">
+								<i class="bi bi-tag me-1"></i>
+								{{ livre.categorie.designation }}
+							</p>
+
+							<!-- Prix -->
+							<div class="mb-3">
+								<span class="h4 fw-bold text-primary mb-0">{{ livre.pu }}
+									€</span>
+							</div>
+
+							<!-- Stock badge -->
+							<div class="mb-3">
+								{% if livre.qte > 10 %}
+									<span class="badge bg-success px-3 py-1">
+										<i class="bi bi-check-circle me-1"></i>
+										{{ livre.qte }}
+										en stock
+									</span>
+								{% elseif livre.qte > 0 %}
+									<span class="badge bg-warning text-dark px-3 py-1">
+										<i class="bi bi-exclamation-triangle me-1"></i>
+										{{ livre.qte }}
+										restant{{ livre.qte > 1 ? 's' : '' }}
+									</span>
+								{% else %}
+									<span class="badge bg-danger px-3 py-1">
+										<i class="bi bi-x-circle me-1"></i>
+										Épuisé
+									</span>
+								{% endif %}
+							</div>
+
+							<!-- Boutons d'action -->
+							<div class="mt-auto d-grid gap-2">
+								<a href="{{ path('livre_details', {id: livre.id}) }}" class="btn btn-outline-primary btn-sm">
+									<i class="bi bi-eye me-1"></i>
+									Détails
+								</a>
+
+								{% if livre.qte > 0 %}
+									<a href="{{ path('emprunt_create', {id: livre.id}) }}" class="btn btn-primary btn-sm">
+										<i class="bi bi-bookmark-plus me-1"></i>
+										Emprunter
+									</a>
+									<a href="{{ path('panier_add', {id: livre.id}) }}" class="btn btn-success btn-sm">
+										<i class="bi bi-cart-plus me-1"></i>
+										Acheter
+									</a>
+								{% else %}
+									<button class="btn btn-secondary btn-sm" disabled>
+										<i class="bi bi-x-circle me-1"></i>
+										Indisponible
+									</button>
+								{% endif %}
+							</div>
+
+						</div>
+					</div>
+				</div>
+			{% endfor %}
+		</div>
+	{% endif %}
+
+	<style>
+		.card {
+			transition: all 0.3s ease;
+		}
+
+		.card:hover {
+			transform: translateY(-8px);
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+		}
+
+		.card-body h6 {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+		}
+	</style>
+
+{% endblock %}

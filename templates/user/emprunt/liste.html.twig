@@ -1,0 +1,87 @@
+{% extends 'user/base_user.html.twig' %}
+
+{% block title %}Mes Emprunts
+{% endblock %}
+
+{% block body %}
+	<div class="container py-4">
+		<h1 class="page-title mb-4">
+			<i class="bi bi-bookmark-check me-2"></i>
+			Mes Emprunts
+		</h1>
+
+		{% if emprunts is empty %}
+			<div class="alert alert-info">
+				<i class="bi bi-info-circle me-2"></i>
+				Vous n'avez pas encore d'emprunt.
+				<a href="{{ path('user_livres') }}" class="alert-link">Parcourir le catalogue</a>
+			</div>
+		{% else %}
+			<div class="row g-4">
+				{% for emprunt in emprunts %}
+					<div class="col-md-6 col-lg-4">
+						<div class="card h-100">
+							<div class="card-body">
+								<h5 class="card-title">{{ emprunt.livre.titre }}</h5>
+								<p class="card-text text-muted small mb-3">
+									{% for auteur in emprunt.livre.auteurs %}
+										{{ auteur.nom }}
+										{% if not loop.last %},
+										{% endif %}
+									{% endfor %}
+								</p>
+
+								<div class="mb-3">
+									{% if emprunt.dateRetourReelle %}
+										<span class="badge bg-success">
+											<i class="bi bi-check-circle me-1"></i>
+											Retourné
+										</span>
+									{% elseif emprunt.isEnRetard() %}
+										<span class="badge bg-danger">
+											<i class="bi bi-exclamation-triangle me-1"></i>
+											En retard ({{ emprunt.joursRetard }}
+											jour{{ emprunt.joursRetard > 1 ? 's' : '' }})
+										</span>
+									{% else %}
+										<span class="badge bg-primary">
+											<i class="bi bi-clock me-1"></i>
+											En cours
+										</span>
+									{% endif %}
+								</div>
+
+								<ul class="list-unstyled small">
+									<li class="mb-2">
+										<i class="bi bi-calendar-event me-2 text-primary"></i>
+										<strong>Emprunté le :</strong>
+										{{ emprunt.dateEmprunt|date('d/m/Y') }}
+									</li>
+									<li class="mb-2">
+										<i class="bi bi-calendar-check me-2 text-info"></i>
+										<strong>À retourner le :</strong>
+										{{ emprunt.dateRetourPrevue|date('d/m/Y') }}
+									</li>
+									{% if emprunt.dateRetourReelle %}
+										<li class="mb-2">
+											<i class="bi bi-calendar-x me-2 text-success"></i>
+											<strong>Retourné le :</strong>
+											{{ emprunt.dateRetourReelle|date('d/m/Y') }}
+										</li>
+									{% endif %}
+								</ul>
+
+								{% if not emprunt.dateRetourReelle %}
+									<a href="{{ path('emprunt_retour', {id: emprunt.id}) }}" class="btn btn-outline-primary btn-sm w-100 mt-3" onclick="return confirm('Confirmer le retour de ce livre ?')">
+										<i class="bi bi-arrow-return-left me-1"></i>
+										Retourner ce livre
+									</a>
+								{% endif %}
+							</div>
+						</div>
+					</div>
+				{% endfor %}
+			</div>
+		{% endif %}
+	</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'user/base_user.html.twig' %}
+
+{% block title %}Ajouter un avis
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-5">
+		<div class="row justify-content-center">
+			<div class="col-md-6">
+				<div class="card shadow-sm">
+					<div class="card-header bg-primary text-white">
+						<h3 class="mb-0">Ajouter un avis</h3>
+					</div>
+					<div class="card-body">
+						{{ form_start(form) }}
+
+						<div class="mb-3">
+							{{ form_label(form.titre, 'Titre', {'label_attr': {'class': 'form-label'}}) }}
+							{{ form_widget(form.titre, {'attr': {'class': 'form-control'}}) }}
+							{{ form_errors(form.titre) }}
+						</div>
+
+						<div class="mb-3">
+							{{ form_label(form.contenu, 'Contenu', {'label_attr': {'class': 'form-label'}}) }}
+							{{ form_widget(form.contenu, {'attr': {'class': 'form-control', 'rows': '5'}}) }}
+							{{ form_errors(form.contenu) }}
+						</div>
+
+						<div class="d-grid">
+							<button class="btn btn-primary btn-lg">Envoyer</button>
+						</div>
+
+						{{ form_end(form) }}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

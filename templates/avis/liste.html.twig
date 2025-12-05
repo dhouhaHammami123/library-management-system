@@ -1,0 +1,26 @@
+{% extends 'user/base_user.html.twig' %}
+
+{% block title %}Ajouter un avis
+{% endblock %}
+{% block body %}
+	<h1 class="mb-4">Avis de nos utilisateurs</h1>
+
+	<div class="row">
+		{% for avis in avis %}
+			<div class="col-md-6 mb-4">
+				<div class="card shadow-sm h-100">
+					<div class="card-body">
+						<div class="d-flex justify-content-between align-items-center mb-2">
+							<span class="fw-bold">{{ avis.utilisateur.email }}</span>
+							<small class="text-muted">{{ avis.createdAt|date('d/m/Y') }}</small>
+						</div>
+						<h5 class="card-title">{{ avis.titre }}</h5>
+						<p class="card-text">{{ avis.contenu }}</p>
+					</div>
+				</div>
+			</div>
+		{% else %}
+			<p class="text-muted">Aucun avis disponible pour le moment.</p>
+		{% endfor %}
+	</div>
+{% endblock %}

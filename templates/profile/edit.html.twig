@@ -1,0 +1,140 @@
+<style>
+	.btn-profile {
+		display: inline-block;
+		width: 100%;
+		padding: 12px 0;
+		font-size: 16px;
+		font-weight: 600;
+		color: #fff;
+		background: #0d6efd; /* couleur bleue */
+		border: none;
+		border-radius: 50px; /* arrondi complet */
+		cursor: pointer;
+		transition: all 0.3s ease;
+		box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+	}
+
+	.btn-profile:hover {
+		background: #0b5ed7; /* couleur un peu plus foncée au survol */
+		transform: translateY(-2px);
+		box-shadow: 0 8px 25px rgba(13, 110, 253, 0.35);
+	}
+
+	.btn-profile:active {
+		transform: translateY(0);
+		box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+	}
+
+	.profile-page {
+		min-height: 100vh;
+		background: #f7f9fc;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		padding: 40px 0;
+	}
+
+	.profile-card {
+		background: #ffffffcc;
+		backdrop-filter: blur(8px);
+		border-radius: 1.5rem;
+		box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+		max-width: 450px;
+		width: 100%;
+		padding: 30px 2rem 40px;
+		transition: transform 0.25s ease, box-shadow 0.25s ease;
+	}
+
+	.profile-card:hover {
+		transform: scale(1.02);
+		box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+	}
+
+	.profile-avatar {
+		width: 90px;
+		height: 90px;
+		background: #0d6efd;
+		border-radius: 50%;
+		margin: 25px auto;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		color: #fff;
+		font-size: 36px;
+		font-weight: bold;
+		box-shadow: 0 8px 20px rgba(13, 110, 253, 0.25);
+	}
+
+	.profile-field {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 12px 20px;
+		margin-bottom: 15px;
+		background: #f1f3f5;
+		border-radius: 0.8rem;
+	}
+
+	.profile-label {
+		color: #6c757d;
+		font-weight: 600;
+		font-size: 15px;
+	}
+
+	.profile-input {
+		font-weight: 500;
+		font-size: 15px;
+		padding: 6px 12px;
+		border-radius: 0.5rem;
+		border: 1px solid #ced4da;
+		width: 65%; /* La valeur prend moins de place pour paraître plus esthétique */
+	}
+
+	.btn-profile {
+		margin-top: 20px;
+		transition: all 0.3s ease;
+	}
+
+	.btn-profile:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+	}
+</style>
+
+<div class="profile-page">
+	<div
+		class="profile-card">
+
+		<!-- Avatar -->
+		<div class="profile-avatar">
+			{{ app.user.email|slice(0,1)|upper }}
+		</div>
+
+		<h3 class="text-center mt-3 mb-4">Modifier mon profil</h3>
+
+		{{ form_start(profileForm) }}
+
+		<!-- Email -->
+		<div class="profile-field">
+			<span class="profile-label">Email</span>
+			{{ form_widget(profileForm.email, {'attr': {'class': 'profile-input'}}) }}
+		</div>
+
+		<!-- Nouveau mot de passe -->
+		<div class="profile-field">
+			<span class="profile-label">Nouveau mot de passe</span>
+			{{ form_widget(profileForm.password.first, {'attr': {'class': 'profile-input'}}) }}
+		</div>
+
+		<!-- Confirmer mot de passe -->
+		<div class="profile-field">
+			<span class="profile-label">Confirmer mot de passe</span>
+			{{ form_widget(profileForm.password.second, {'attr': {'class': 'profile-input'}}) }}
+		</div>
+
+		<button class="btn-profile">Enregistrer</button>
+
+		{{ form_end(profileForm) }}
+
+	</div>
+</div>

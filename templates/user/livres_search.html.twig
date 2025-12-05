@@ -1,0 +1,27 @@
+{% extends 'user/base_user.html.twig' %}
+
+{% block body %}
+	<h2>Résultats pour : "{{ search }}"</h2>
+
+	{% if livres is empty %}
+		<p>Aucun livre trouvé.</p>
+	{% else %}
+
+		<div class="row">
+			{% for livre in livres %}
+				<div class="col-md-3 mb-4">
+					<div class="card p-3">
+						<h5>{{ livre.titre }}</h5>
+						<p>{{ livre.pu }}
+							€</p>
+
+						<a href="{{ path('livre_details', {id: livre.id}) }}" class="btn btn-primary btn-sm">
+							Détails
+						</a>
+					</div>
+				</div>
+			{% endfor %}
+		</div>
+
+	{% endif %}
+{% endblock %}

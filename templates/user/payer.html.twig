@@ -1,0 +1,47 @@
+{% extends 'user/base_user.html.twig' %}
+
+{% block title %}Paiement commande #{{ commande.id }}
+{% endblock %}
+
+{% block body %}
+	<div class="container py-5">
+		<h1 class="h4 mb-4">Paiement de la commande #{{ commande.id }}</h1>
+
+		<div class="card shadow-sm border-0">
+			<div class="card-body">
+
+				<form method="post">
+
+					<div class="mb-3">
+						<label class="form-label">Titulaire de la carte</label>
+						<input type="text" name="nom" class="form-control" required>
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label">Numéro de carte</label>
+						<input type="text" name="numero" class="form-control" maxlength="16" required>
+					</div>
+
+					<div class="row">
+						<div class="col-6 mb-3">
+							<label class="form-label">Date d’expiration</label>
+							<input type="text" name="expiration" class="form-control" placeholder="MM/AA" required>
+						</div>
+
+						<div class="col-6 mb-3">
+							<label class="form-label">CVV</label>
+							<input type="text" name="cvv" class="form-control" maxlength="3" required>
+						</div>
+					</div>
+
+					<button type="submit" class="btn btn-primary w-100">
+						Confirmer le paiement (FAKE)
+					</button>
+
+				</form>
+
+			</div>
+		</div>
+
+	</div>
+{% endblock %}
